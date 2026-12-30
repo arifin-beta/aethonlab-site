@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping a chat app on three fronts — Aethon Lab</title>
+  <meta name="description" content="BetaChat runs on the web, installs as a PWA and ships as an Android app. Keeping three faces of one codebase honest takes more than a build script.">
+  <meta name="theme-color" content="#0b0e11">
+  <meta property="og:title" content="Shipping a chat app on three fronts">
+  <meta property="og:description" content="What it takes to keep BetaChat's web, PWA and Android releases in step.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aethonlab.cv/notes/shipping-a-chat-app.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Aethon Lab home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>aethonlab<span class="brand-dot">.cv</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/work.html">Work</a>
+        <a href="/notes/" aria-current="page">Notes</a>
+        <a href="/#lab">Lab</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-mail" href="mailto:hello@aethonlab.cv">hello@aethonlab.cv</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap article">
+      <p class="eyebrow"><a href="/notes/">Notes</a> / 02</p>
+      <h1>Shipping a chat app on three fronts</h1>
+      <p class="article-meta">30 Dec 2026 · 4 min read · Engineering</p>
+      <p class="article-lede">BetaChat is one web codebase that appears in three places: the open web, an installable PWA, and an Android app. The hard part isn't wrapping it — it's proving each face behaves the same.</p>
+
+      <h2>One codebase, three faces</h2>
+      <p>The web app at <a href="https://betachat.aethonlab.cv">betachat.aethonlab.cv</a> is the source of truth. The PWA is that same page with a service worker and manifest, so installing it adds a home-screen icon without an app store in the middle. The Android app wraps the same web build, so a fix to a chat bug lands in all three places from one edit.</p>
+      <p>That sounds like a free lunch. It isn't. Each face has its own failure modes: service worker caches that serve yesterday's files, WebView quirks on older Android, storage limits in private browsing. A feature is only done when it survives all three.</p>
+
+      <h2>What shipped in v161</h2>
+      <p>The latest release was a wide one, deliberately staying on the client side:</p>
+      <ul>
+        <li><strong>Export and backup</strong> — a single chat or the whole history, saved as HTML, JSON or plain text on your device.</li>
+        <li><strong>Formatting and quick reactions</strong> — a small compose bar and a double-tap reaction you can choose yourself.</li>
+        <li><strong>Local edit history</strong> — who edited a message, when, and what it said before, kept on your side.</li>
+        <li><strong>Themes and wallpapers</strong> — a handful of presets that change the room, not the rules.</li>
+        <li><strong>Search and notifications</strong> — date filters and a “has:” filter, plus per-chat settings for all messages, mentions only, or muted.</li>
+      </ul>
+
+      <h2>Proving it works</h2>
+      <p>A chat app is mostly invisible when it works. So every release runs a board of checks before it goes out: headless-browser tests against the built files, a signed Android build whose hash is recorded, and a live verification pass on the deployed site. The web view and the Android build carry the same version number so a report can always be traced to a specific release.</p>
+      <p>This is slower than clicking around by hand. It is also the only way a one-person lab can ship often and still sleep.</p>
+
+      <h2>Local by choice</h2>
+      <p>Most of v161 never touches the server — edit history, themes, export files. Not everything needs to be a server feature. Keeping the noise on the client keeps the app small, the costs low and the privacy story short enough to actually explain.</p>
+      <p>The next version is already on the bench.</p>
+
+      <div class="article-foot">
+        <a href="/notes/">← All notes</a>
+        <a href="/notes/study-hub-with-no-backend.html">Next: A study hub with no backend →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Aethon Lab</span>
+      <span class="footer-links">
+        <a href="/work.html">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="mailto:hello@aethonlab.cv">Email</a>
+        <a href="https://betachat.aethonlab.cv">BetaChat</a>
+        <a href="/privacy.html">Privacy</a>
+      </span>
+      <span class="footer-note">No cookies. No analytics.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

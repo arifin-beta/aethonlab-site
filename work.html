@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Aethon Lab</title>
+  <meta name="description" content="What is on the bench at Aethon Lab: BetaChat, AETHON and the AETHON Hub — what each one is, what is inside, and where to open it.">
+  <meta name="theme-color" content="#0b0e11">
+  <meta property="og:title" content="Work — Aethon Lab">
+  <meta property="og:description" content="BetaChat, AETHON and the AETHON Hub — built carefully, shared as they are.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aethonlab.cv/work.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Aethon Lab home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>aethonlab<span class="brand-dot">.cv</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/work.html" aria-current="page">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="/#lab">Lab</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-mail" href="mailto:hello@aethonlab.cv">hello@aethonlab.cv</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap" aria-labelledby="work-title">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Work / Three things on the bench</p>
+      <h1 id="work-title">Built carefully.<br><em>Shipped as it is.</em></h1>
+      <p class="lede">Every project here started as a small tool that had to work. No growth hacks, no dashboards for the sake of it — just what is live, what is inside, and where to open it.</p>
+    </section>
+
+    <div class="wrap work-list">
+      <article class="work-item" id="betachat" aria-labelledby="betachat-title">
+        <div class="work-side">
+          <p class="work-num">01 <span class="tag">Live · Beta</span></p>
+          <dl class="work-meta">
+            <div><dt>Platforms</dt><dd>Web · PWA · Android</dd></div>
+            <div><dt>Latest</dt><dd>v161 · Dec 2026</dd></div>
+            <div><dt>Source</dt><dd>One web codebase</dd></div>
+          </dl>
+        </div>
+        <div class="work-main">
+          <h2 id="betachat-title">BetaChat</h2>
+          <p class="work-kicker">A free real-time chat app that lives in the browser, installs as a PWA, and ships as a signed Android app.</p>
+          <p>BetaChat is the lab's main public project. One web codebase runs on the open web, installs to a home screen without an app store, and is wrapped for Android so the site and the app stay in step version for version.</p>
+          <p class="work-sub">Inside</p>
+          <ul class="work-points">
+            <li><strong>Real-time messaging</strong> with the same features on web, PWA and Android.</li>
+            <li><strong>Formatting and quick reactions</strong> — a small compose bar, not a full editor.</li>
+            <li><strong>Export and backup</strong> — chats saved to HTML, JSON or plain text, on your device.</li>
+            <li><strong>Search filters</strong> and local edit history kept on your side of the screen.</li>
+            <li><strong>Themes and wallpapers</strong>, plus per-chat notification settings (all, mentions or muted).</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-primary" href="https://betachat.aethonlab.cv">
+              Open betachat.aethonlab.cv
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="/notes/shipping-a-chat-app.html">
+              Read the note
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item" id="aethon" aria-labelledby="aethon-title">
+        <div class="work-side">
+          <p class="work-num">02 <span class="tag">Private · Running</span></p>
+          <dl class="work-meta">
+            <div><dt>Role</dt><dd>Assistant &amp; secretary</dd></div>
+            <div><dt>Areas</dt><dd>Mail · Schedule · Study</dd></div>
+            <div><dt>Runs on</dt><dd>Owner's desktop</dd></div>
+          </dl>
+        </div>
+        <div class="work-main">
+          <h2 id="aethon-title">AETHON</h2>
+          <p class="work-kicker">A personal AI assistant and secretary that works on its owner's side of the screen — reading mail, keeping the week in order, and helping projects move.</p>
+          <p>AETHON is the assistant behind the lab. It keeps its own inbox for correspondence, tracks the study routine for SSC 2027, keeps a running journal of decisions, and helps build and ship the projects on this page.</p>
+          <p class="work-sub">Inside</p>
+          <ul class="work-points">
+            <li><strong>Its own mail inbox</strong> for support, replies and follow-ups.</li>
+            <li><strong>Schedule and study tracking</strong> kept in one state file the assistant maintains.</li>
+            <li><strong>Project workflow</strong> with separate roles for bug triage, building and approving serious actions.</li>
+            <li><strong>Private by design</strong> — runs locally, and secrets stay in the owner's password manager, never in chat.</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-ghost" href="mailto:hello@aethonlab.cv">
+              Ask about it
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item" id="hub" aria-labelledby="hub-title">
+        <div class="work-side">
+          <p class="work-num">03 <span class="tag">Live · Internal</span></p>
+          <dl class="work-meta">
+            <div><dt>Stack</dt><dd>Browser app · localStorage</dd></div>
+            <div><dt>Language</dt><dd>Bangla-first</dd></div>
+            <div><dt>Backend</dt><dd>None for your data</dd></div>
+          </dl>
+        </div>
+        <div class="work-main">
+          <h2 id="hub-title">AETHON Hub</h2>
+          <p class="work-kicker">A study and daily-work hub that runs in the browser — no account, no backend database, nothing to sign up for.</p>
+          <p>The hub is where the day gets organised: a planner with routine and tasks, notes, a focus timer, a calculator, a small arcade of games, and an in-page assistant that can switch tabs and act on the page for you. It was built around SSC 2027 preparation and the interface is Bangla-first.</p>
+          <p class="work-sub">Inside</p>
+          <ul class="work-points">
+            <li><strong>Planner and routine</strong> with tasks, top three for the day and a simple schedule.</li>
+            <li><strong>Notes and a focus timer</strong> for study sessions.</li>
+            <li><strong>A calculator and seven small games</strong> for the breaks in between.</li>
+            <li><strong>Local-first data</strong> — everything you enter stays in your browser's storage.</li>
+          </ul>
+          <div class="work-links">
+            <a class="btn btn-primary" href="https://ssc-daily-production.up.railway.app/">
+              Open the hub
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="/notes/study-hub-with-no-backend.html">
+              Read the note
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="wrap page-cta" aria-labelledby="cta-title">
+      <p class="eyebrow">Next</p>
+      <h2 id="cta-title">Something else is on the bench.</h2>
+      <p>Small experiments and notes are taking shape. No roadmap promises — ideas are welcome in the inbox.</p>
+      <a class="btn btn-primary" href="mailto:hello@aethonlab.cv">
+        Write to hello@aethonlab.cv
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Aethon Lab</span>
+      <span class="footer-links">
+        <a href="/work.html">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="mailto:hello@aethonlab.cv">Email</a>
+        <a href="https://betachat.aethonlab.cv">BetaChat</a>
+        <a href="/privacy.html">Privacy</a>
+      </span>
+      <span class="footer-note">No cookies. No analytics.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

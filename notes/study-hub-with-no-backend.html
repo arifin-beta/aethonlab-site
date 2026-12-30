@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A study hub with no backend — Aethon Lab</title>
+  <meta name="description" content="AETHON Hub keeps a planner, tasks, notes, a focus timer and games in the browser. The trade-off of local-first data is the whole design.">
+  <meta name="theme-color" content="#0b0e11">
+  <meta property="og:title" content="A study hub with no backend">
+  <meta property="og:description" content="Local-first data, in plain sight: how AETHON Hub organises a study day.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aethonlab.cv/notes/study-hub-with-no-backend.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Aethon Lab home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>aethonlab<span class="brand-dot">.cv</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/work.html">Work</a>
+        <a href="/notes/" aria-current="page">Notes</a>
+        <a href="/#lab">Lab</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-mail" href="mailto:hello@aethonlab.cv">hello@aethonlab.cv</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap article">
+      <p class="eyebrow"><a href="/notes/">Notes</a> / 03</p>
+      <h1>A study hub with no backend</h1>
+      <p class="article-meta">30 Dec 2026 · 3 min read · Notes</p>
+      <p class="article-lede">AETHON Hub is a planner, a notes app, a focus timer, a calculator, a small arcade and an assistant in one page — and none of your data goes to a server.</p>
+
+      <h2>What it is</h2>
+      <p>The hub was built around SSC 2027 preparation, in Bangla first. It opens with the day's plan: routine, tasks and the top three things that actually matter. Alongside that sit notes, a focus timer for study blocks, a calculator, and seven small games for the breaks in between.</p>
+      <p>Everything lives in one page. There is no account to create, and no onboarding to skip.</p>
+
+      <h2>No account, no database</h2>
+      <p>Your state lives in the browser's own storage. That single decision removes a lot of machinery: no sign-up, no password reset, no database to leak, no monthly bill for rows nobody reads. It also makes the app fast — opening it is just loading files.</p>
+      <p>It comes with an honest cost, and it is worth saying plainly:</p>
+      <ul>
+        <li><strong>Clearing browser data clears the hub.</strong> The device is the database.</li>
+        <li><strong>No sync between devices.</strong> Your phone and your desktop keep separate days.</li>
+        <li><strong>Private browsing keeps nothing</strong> after the window closes.</li>
+      </ul>
+      <p>Those are not bugs to patch later. They are the terms of local-first.</p>
+
+      <h2>An assistant that lives inside the page</h2>
+      <p>The hub also has AETHON AI built in, as a rules-based helper that can act on the site — switch to the planner, open the games tab, jump to the calculator. Because it works through the page itself, it keeps working offline, and it cannot do anything the interface could not already do.</p>
+
+      <h2>What it taught</h2>
+      <p>Local-first is a feature when you state its limits out loud. A tool that asks for nothing and keeps everything on your device is easy to trust — as long as it never pretends to be a backup.</p>
+      <blockquote>
+        <p>Keep the data where the person is. Say clearly where that is.</p>
+      </blockquote>
+      <p>The hub is open at <a href="https://ssc-daily-production.up.railway.app/">ssc-daily-production.up.railway.app</a>.</p>
+
+      <div class="article-foot">
+        <a href="/notes/">← All notes</a>
+        <a href="/notes/assistant-that-falls-back.html">Back to: An assistant that knows when to fall back →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Aethon Lab</span>
+      <span class="footer-links">
+        <a href="/work.html">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="mailto:hello@aethonlab.cv">Email</a>
+        <a href="https://betachat.aethonlab.cv">BetaChat</a>
+        <a href="/privacy.html">Privacy</a>
+      </span>
+      <span class="footer-note">No cookies. No analytics.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

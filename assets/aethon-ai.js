@@ -16,6 +16,7 @@
 
   var EMAIL = "hello@aethonlab.cv";
   var BETACHAT = "https://betachat.aethonlab.cv";
+  var HUB = "https://ssc-daily-production.up.railway.app/";
   var greeted = false;
   var lastTrigger = null;
 
@@ -252,6 +253,18 @@
           link: { href: "/privacy.html", label: T("Privacy", "প্রাইভেসি") }
         };
       }
+      if (/notes?|লেখা|নোট/.test(q)) {
+        return {
+          text: T("Notes from the bench — short write-ups on what was built.", "বেঞ্চ থেকে নোট — কী বানানো হলো, তার ছোট লেখা।"),
+          link: { href: "/notes/", label: T("Open Notes", "Notes খোলো") }
+        };
+      }
+      if (/(work|project) page|full work|all work|work\.html/.test(q)) {
+        return {
+          text: T("Here is the full work page.", "এই যে পুরো কাজের পাতা।"),
+          link: { href: "/work.html", label: T("Work", "কাজ") }
+        };
+      }
       if (/contact|email|hello/.test(q)) {
         scrollToId("contact");
         return Object.assign({}, mailReply, {
@@ -297,16 +310,16 @@
         text: T(
           "I can answer questions about this page:\n" +
             "• What Aethon Lab is, and who runs it\n" +
-            "• BetaChat and AETHON\n" +
+            "• BetaChat, AETHON and the AETHON Hub\n" +
             "• How to get in touch, and the privacy note\n" +
             "• Where the lab is based and how it works\n" +
-            "You can also say \u201cshow work\u201d, \u201cgo to contact\u201d or \u201ccopy email\u201d.",
+            "You can also say \u201cshow work\u201d, \u201copen notes\u201d, \u201cgo to contact\u201d or \u201ccopy email\u201d.",
           "এই পেজ নিয়ে যেসব প্রশ্নের উত্তর দিতে পারি:\n" +
             "• Aethon Lab কী, কে চালায়\n" +
-            "• BetaChat আর AETHON\n" +
+            "• BetaChat, AETHON আর AETHON Hub\n" +
             "• যোগাযোগ, আর প্রাইভেসি\n" +
             "• ল্যাব কোথায়, কীভাবে কাজ করে\n" +
-            "\u201cshow work\u201d, \u201cgo to contact\u201d বা \u201ccopy email\u201d-ও বলতে পারো।"
+            "\u201cshow work\u201d, \u201copen notes\u201d, \u201cgo to contact\u201d বা \u201ccopy email\u201d-ও বলতে পারো।"
         )
       };
     }
@@ -355,6 +368,21 @@
           label: "betachat.aethonlab.cv",
           external: true
         }
+      };
+    }
+
+    /* the AETHON Hub */
+    if (/hub|study (app|hub|tool)|planner|ফোকাস|প্ল্যানার/.test(q)) {
+      if (/\b(open|visit|launch|go to|start)\b|খোলো|যাও/.test(q)) {
+        window.open(HUB, "_blank", "noopener");
+        return { text: T("Opening the AETHON Hub in a new tab.", "AETHON Hub নতুন ট্যাবে খুলে দিচ্ছি।") };
+      }
+      return {
+        text: T(
+          "AETHON Hub is a browser hub for study and the day: planner, routine, tasks, notes, a focus timer, a calculator, seven small games and a built-in assistant. Everything you enter stays in your browser's storage.",
+          "AETHON Hub হলো পড়াশোনা আর দিন গোছানোর ব্রাউজার-হাব: প্ল্যানার, রুটিন, টাস্ক, নোট, ফোকাস টাইমার, ক্যালকুলেটর, সাতটা ছোট গেম আর ভেতরে একটা সহকারী। তোমার লেখা সবকিছু ব্রাউজারের স্টোরেজেই থাকে।"
+        ),
+        link: { href: HUB, label: T("Open the hub", "Hub খোলো"), external: true }
       };
     }
 
@@ -449,10 +477,10 @@
       scrollToId("work");
       return {
         text: T(
-          "Selected work:\n01 BetaChat — a free real-time chat app (live, in beta)\n02 AETHON — a private personal assistant (running)\n03 More in the workshop — next",
-          "নির্বাচিত কাজ:\n01 BetaChat — ফ্রি রিয়েল-টাইম চ্যাট অ্যাপ (লাইভ, বেটা)\n02 AETHON — ব্যক্তিগত সহকারী (চলছে)\n03 আরও অনেক কিছু বেঞ্চে — পরবর্তী"
+          "Selected work:\n01 BetaChat — a free real-time chat app (live, in beta)\n02 AETHON — a private personal assistant (running)\n03 AETHON Hub — a study and daily-work hub (live)\nMore detail on the full work page.",
+          "নির্বাচিত কাজ:\n01 BetaChat — ফ্রি রিয়েল-টাইম চ্যাট অ্যাপ (লাইভ, বেটা)\n02 AETHON — ব্যক্তিগত সহকারী (চলছে)\n03 AETHON Hub — পড়াশোনা ও কাজের হাব (লাইভ)\nপুরো কাজের পাতায় বিস্তারিত আছে।"
         ),
-        link: { href: BETACHAT, label: T("Open BetaChat", "BetaChat খোলো"), external: true }
+        link: { href: "/work.html", label: T("Full work page", "পুরো কাজের পাতা") }
       };
     }
 
@@ -469,8 +497,8 @@
     /* fallback */
     return {
       text: T(
-        "I only know what's on this site, so I can't answer that one. Try asking about BetaChat, AETHON, the lab or contact — or write to hello@aethonlab.cv.",
-        "আমি শুধু এই সাইটের কথা জানি, তাই ওটার উত্তর দিতে পারছি না। BetaChat, AETHON, ল্যাব বা যোগাযোগ নিয়ে জিজ্ঞেস করো — অথবা hello@aethonlab.cv-তে মেইল করো।"
+        "I only know what's on this site, so I can't answer that one. Try asking about BetaChat, AETHON, the AETHON Hub, the lab or contact — or read the notes, or write to hello@aethonlab.cv.",
+        "আমি শুধু এই সাইটের কথা জানি, তাই ওটার উত্তর দিতে পারছি না। BetaChat, AETHON, AETHON Hub, ল্যাব বা যোগাযোগ নিয়ে জিজ্ঞেস করো — অথবা Notes পড়ো, বা hello@aethonlab.cv-তে মেইল করো।"
       ),
       link: { href: "mailto:" + EMAIL, label: EMAIL }
     };
