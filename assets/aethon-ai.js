@@ -39,6 +39,10 @@
     if (!greeted) {
       greeted = true;
       addMessage("bot", /[\u0980-\u09FF]/.test(document.documentElement.lang || "") ? WELCOME_BN : WELCOME_EN);
+      var foot = root.querySelector(".ai-foot");
+      if (foot && getLlmEndpoint()) {
+        foot.textContent = "Local brain + cloud model (Token Harbor free) · no cookies";
+      }
     }
     window.setTimeout(function () {
       if (isOpen()) input.focus();
@@ -135,11 +139,59 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
+  /* ---------- LLM path (optional, server-side proxy on ssc-daily) ---------- */
+  var history = [];
+
+  function getLlmEndpoint() {
+    return (root.getAttribute("data-llm-endpoint") || "").trim();
+  }
+
+  function addTyping() {
+    var el = addMessage("bot", "…");
+    el.classList.add("ai-typing");
+    return el;
+  }
+
+  function askLlm(text, placeholder) {
+    var endpoint = getLlmEndpoint();
+    if (!endpoint) {
+      placeholder.remove();
+      renderReply(brain(text));
+      return;
+    }
+    history.push({ role: "user", content: text });
+    if (history.length > 10) history = history.slice(-10);
+    var opts = {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-10) })
+    };
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) {
+      opts.signal = AbortSignal.timeout(15000);
+    }
+    fetch(endpoint, opts)
+      .then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      })
+      .then(function (res) {
+        var reply = res.ok && res.data && res.data.reply ? String(res.data.reply) : "";
+        if (!reply) throw new Error("no reply");
+        history.push({ role: "assistant", content: reply });
+        placeholder.classList.remove("ai-typing");
+        placeholder.textContent = reply;
+        msgs.scrollTop = msgs.scrollHeight;
+      })
+      .catch(function () {
+        placeholder.remove();
+        renderReply(brain(text));
+      });
+  }
+
   function submit(text) {
     var clean = String(text || "").trim();
     if (!clean) return;
     addMessage("user", clean);
-    renderReply(brain(clean));
+    askLlm(clean, addTyping());
   }
 
   form.addEventListener("submit", function (event) {

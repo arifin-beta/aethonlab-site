@@ -177,6 +177,16 @@ button.btn {
   font-weight: 500;
 }
 
+.ai-msg.ai-typing {
+  opacity: 0.55;
+  animation: ai-typing-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-typing-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
+
 .ai-msg a {
   color: var(--accent);
   text-underline-offset: 3px;
