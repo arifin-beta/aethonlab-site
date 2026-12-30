@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aethon Lab — Notes</title>
+    <link>https://aethonlab.cv/notes/</link>
+    <atom:link href="https://aethonlab.cv/notes/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Short, honest notes from the Aethon Lab bench — what was built, what broke, and what it taught.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 30 Dec 2026 03:00:00 GMT</lastBuildDate>
+    <item>
+      <title>An assistant that knows when to fall back</title>
+      <link>https://aethonlab.cv/notes/assistant-that-falls-back.html</link>
+      <guid isPermaLink="true">https://aethonlab.cv/notes/assistant-that-falls-back.html</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>AETHON AI on this site can answer with a small cloud model — or with nothing but the page. The second part came first, and it is the part everything else leans on.</description>
+    </item>
+    <item>
+      <title>Shipping a chat app on three fronts</title>
+      <link>https://aethonlab.cv/notes/shipping-a-chat-app.html</link>
+      <guid isPermaLink="true">https://aethonlab.cv/notes/shipping-a-chat-app.html</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>BetaChat is one web codebase that appears in three places: the open web, an installable PWA, and an Android app. What it takes to keep all three in step.</description>
+    </item>
+    <item>
+      <title>A study hub with no backend</title>
+      <link>https://aethonlab.cv/notes/study-hub-with-no-backend.html</link>
+      <guid isPermaLink="true">https://aethonlab.cv/notes/study-hub-with-no-backend.html</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <category>Notes</category>
+      <description>AETHON Hub keeps a planner, tasks, notes, a focus timer and games in the browser. The trade-off of local-first data is the whole design.</description>
+    </item>
+  </channel>
+</rss>

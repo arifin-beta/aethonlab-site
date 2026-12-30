@@ -19,12 +19,15 @@ Rebuilt as a modern dark, English-first landing site. Owner removed the previous
 | `work.html` | Full work page — BetaChat, AETHON, AETHON Hub in detail |
 | `notes/index.html` | Notes index — short write-ups from the bench |
 | `notes/*.html` | Three notes: assistant-that-falls-back, shipping-a-chat-app, study-hub-with-no-backend |
-| `privacy.html` | Short privacy page |
+| `privacy.html` | Short privacy page (incl. how the on-site assistant handles questions) |
 | `404.html` | Styled not-found page |
+| `notes/feed.xml` | RSS feed for the notes |
 | `assets/styles.css` | Tokens, layout, components, responsive, reduced motion |
 | `assets/main.js` | Copy-email button + year |
 | `assets/aethon-ai.css` | AETHON AI widget styles (uses tokens from `styles.css`) |
-| `assets/aethon-ai.js` | AETHON AI: rules brain + optional cloud model via proxy; no cookies/storage; CSP-safe external file |
+| `assets/aethon-ai.js` | AETHON AI: rules brain + optional cloud model via proxy; safe mini-markdown rendering; no cookies/storage; CSP-safe external file |
+| `assets/og.png` | Open Graph share image (1200×630) |
+| `assets/shots/` | Real screenshots of BetaChat, AETHON Hub and the assistant (webp) |
 | `assets/fonts/` | Instrument Serif (normal/italic), JetBrains Mono |
 | `assets/favicon.svg` | Signal mark |
 | `_headers` | CSP + security headers (Cloudflare/Netlify syntax) |

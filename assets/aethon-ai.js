@@ -42,7 +42,7 @@
       addMessage("bot", /[\u0980-\u09FF]/.test(document.documentElement.lang || "") ? WELCOME_BN : WELCOME_EN);
       var foot = root.querySelector(".ai-foot");
       if (foot && getLlmEndpoint()) {
-        foot.textContent = "Local brain + cloud model (Token Harbor free) · no cookies";
+        foot.textContent = "Local brain + cloud model via lab proxy · no cookies, no storage";
       }
     }
     window.setTimeout(function () {
@@ -74,10 +74,41 @@
   });
 
   /* ---------- rendering ---------- */
+  // Safe mini-formatting for replies: **bold**, `code`, and "- " list lines.
+  // Builds DOM nodes only (never innerHTML), so model output can't inject markup.
+  function appendInline(el, line) {
+    var parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (!part) continue;
+      if (/^\*\*[^*]+\*\*$/.test(part)) {
+        var strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        el.appendChild(strong);
+      } else if (/^`[^`]+`$/.test(part)) {
+        var code = document.createElement("code");
+        code.textContent = part.slice(1, -1);
+        el.appendChild(code);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    }
+  }
+
+  function setRichText(el, text) {
+    el.textContent = "";
+    var lines = String(text).split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      if (i) el.appendChild(document.createElement("br"));
+      appendInline(el, lines[i].replace(/^\s*[-*]\s+/, "\u2022 "));
+    }
+  }
+
   function addMessage(who, text) {
     var el = document.createElement("div");
     el.className = "ai-msg ai-msg-" + who;
-    el.textContent = text;
+    if (who === "bot") setRichText(el, text);
+    else el.textContent = text;
     msgs.appendChild(el);
     msgs.scrollTop = msgs.scrollHeight;
     return el;
@@ -179,7 +210,7 @@
         if (!reply) throw new Error("no reply");
         history.push({ role: "assistant", content: reply });
         placeholder.classList.remove("ai-typing");
-        placeholder.textContent = reply;
+        setRichText(placeholder, reply);
         msgs.scrollTop = msgs.scrollHeight;
       })
       .catch(function () {

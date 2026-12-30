@@ -10,8 +10,13 @@
   <meta property="og:description" content="What it takes to keep BetaChat's web, PWA and Android releases in step.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://aethonlab.cv/notes/shipping-a-chat-app.html">
+  <meta property="og:site_name" content="Aethon Lab">
+  <meta property="og:image" content="https://aethonlab.cv/assets/shots/betachat.webp">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="alternate" type="application/rss+xml" title="Aethon Lab — Notes" href="/notes/feed.xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +47,10 @@
       <h2>One codebase, three faces</h2>
       <p>The web app at <a href="https://betachat.aethonlab.cv">betachat.aethonlab.cv</a> is the source of truth. The PWA is that same page with a service worker and manifest, so installing it adds a home-screen icon without an app store in the middle. The Android app wraps the same web build, so a fix to a chat bug lands in all three places from one edit.</p>
       <p>That sounds like a free lunch. It isn't. Each face has its own failure modes: service worker caches that serve yesterday's files, WebView quirks on older Android, storage limits in private browsing. A feature is only done when it survives all three.</p>
+      <figure class="shot">
+        <img src="/assets/shots/betachat.webp" width="1440" height="900" loading="lazy" decoding="async" alt="BetaChat landing page at betachat.aethonlab.cv in a desktop browser">
+        <figcaption>betachat.aethonlab.cv — the web face, signed out</figcaption>
+      </figure>
 
       <h2>What shipped in v161</h2>
       <p>The latest release was a wide one, deliberately staying on the client side:</p>
