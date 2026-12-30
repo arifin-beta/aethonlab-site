@@ -187,10 +187,18 @@
       });
   }
 
+  // Site actions (scroll, copy email, open privacy) always stay local & instant,
+  // even when the LLM endpoint is configured.
+  var ACTION_RE = /^(open|go to|goto|show|take me to|scroll to|see)\b|দেখাও|খোলো|যাও|\bcopy\b|কপি/;
+
   function submit(text) {
     var clean = String(text || "").trim();
     if (!clean) return;
     addMessage("user", clean);
+    if (ACTION_RE.test(clean.toLowerCase())) {
+      renderReply(brain(clean));
+      return;
+    }
     askLlm(clean, addTyping());
   }
 
@@ -267,6 +275,14 @@
 
     /* who / what are you */
     if (/who are you|what are you|your name|which (ai|model)|what model|are you (a )?(real|human|bot|ai|robot)|gpt|chatgpt|language model|কে তুমি|তুমি কে|তোমার নাম/.test(q)) {
+      if (getLlmEndpoint()) {
+        return {
+          text: T(
+            "I'm AETHON AI — the assistant of Aethon Lab. I can answer with a small cloud model (Token Harbor) and fall back to what's on this page when needed. No cookies, no accounts, nothing stored in your browser.",
+            "আমি AETHON AI — Aethon Lab-এর সহকারী। ছোট একটা ক্লাউড মডেল (Token Harbor) দিয়ে উত্তর দিই, দরকার হলে এই পেজের তথ্যে ফিরে যাই। কোনো কুকি নেই, অ্যাকাউন্ট নেই, ব্রাউজারে কিছু সেভ হয় না।"
+          )
+        };
+      }
       return {
         text: T(
           "I'm AETHON AI — a small assistant written for this site. No language model sits behind me yet: I match what you type against what's on this page. Nothing you type leaves the page.",
