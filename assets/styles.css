@@ -440,6 +440,12 @@ h1 em {
   margin: 0;
 }
 
+/* keep the display heading from being shrunk below its rendered text width */
+.section-head h2 {
+  flex: 1 1 auto;
+  min-width: max-content;
+}
+
 h2 {
   font-size: clamp(2.5rem, 5.4vw, 4.6rem);
   line-height: 0.98;
@@ -774,6 +780,10 @@ h2 {
   }
   h1 {
     font-size: clamp(3.4rem, 17vw, 5.2rem);
+  }
+  .section-head h2 {
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .card,
   .card-feature {

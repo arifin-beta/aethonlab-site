@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://aethonlab.cv/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/aethon-ai.css?v=1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -183,6 +184,38 @@
     </div>
   </footer>
 
+  <!-- AETHON AI — in-browser site assistant (no network, no storage) -->
+  <div data-ai>
+    <button class="ai-fab" type="button" data-ai-open aria-controls="aiPanel" aria-expanded="false">
+      <span class="ai-fab-dot" aria-hidden="true"></span>
+      Ask AETHON
+    </button>
+    <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-label="AETHON AI assistant" hidden>
+      <header class="ai-head">
+        <span class="ai-mark" aria-hidden="true"></span>
+        <div class="ai-who">
+          <h2 class="ai-title">AETHON AI</h2>
+          <p class="ai-sub">In-browser assistant · answers from this site only</p>
+        </div>
+        <button class="ai-close" type="button" data-ai-close aria-label="Close assistant">✕</button>
+      </header>
+      <div class="ai-msgs" data-ai-msgs role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="ai-chips" aria-label="Quick questions">
+        <button type="button" data-ai-chip="What is Aethon Lab?">What is Aethon Lab?</button>
+        <button type="button" data-ai-chip="What projects are here?">Projects</button>
+        <button type="button" data-ai-chip="How do I contact you?">Contact</button>
+        <button type="button" data-ai-chip="BetaChat কী?">BetaChat কী?</button>
+      </div>
+      <form class="ai-form" data-ai-form autocomplete="off">
+        <label class="ai-sr" for="aiInput">Ask AETHON AI</label>
+        <input class="ai-input" id="aiInput" name="q" type="text" maxlength="300" placeholder="Ask about the lab, projects, contact…" data-ai-input>
+        <button class="ai-send" type="submit" aria-label="Send">↑</button>
+      </form>
+      <p class="ai-foot">Runs in your browser · nothing is sent or stored</p>
+    </section>
+  </div>
+
   <script src="/assets/main.js" defer></script>
+  <script src="/assets/aethon-ai.js?v=1" defer></script>
 </body>
 </html>
